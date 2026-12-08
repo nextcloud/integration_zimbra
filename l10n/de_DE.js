@@ -34,7 +34,7 @@ OC.L10N.register(
     "Failed to save Zimbra options" : "Zimbra-Einstellungen konnten nicht gespeichert werden",
     "Zimbra instance address" : "Adresse der Zimbra-Instanz",
     "Login" : "Anmelden",
-    "Zimbra login" : "Zimbra Anmeldung",
+    "Zimbra login" : "Zimbra-Anmeldung",
     "Password" : "Passwort",
     "Zimbra password" : "Zimbra Passwort",
     "Second authentication factor" : "Zweiter Anmelde-Faktor",
@@ -47,7 +47,7 @@ OC.L10N.register(
     "Enable navigation link (link to your Zimbra instance in the navigation menu)" : "Navigationslink aktivieren (Link zu Ihrer Zimbra-Instanz im Navigationsmenü)",
     "No Zimbra account connected" : "Kein Zimbra-Konto verbunden",
     "Error connecting to Zimbra" : "Fehler beim Verbinden mit Zimbra",
-    "No Zimbra unread email!" : "Keine ungelesene E-Mails bei Zimbra",
+    "No Zimbra unread email!" : "Keine ungelesenen E-Mails bei Zimbra!",
     "Failed to get Zimbra emails" : "Zimbra-E-Mails konnten nicht abgerufen werden",
     "No Zimbra upcoming events!" : "Keine anstehenden Zimbra-Termine!",
     "Failed to get Zimbra upcoming events" : "Anstehende Zimbra-Termine konnten nicht abgerufen werden"
