@@ -26,7 +26,7 @@ OC.L10N.register(
     "Zimbra pre-auth key (optional)" : "Zimbra Vorauthentifizierungsschlüssel (optional)",
     "Successfully connected to Zimbra!" : "Erfolgreich mit Zimbra verbunden!",
     "Error connecting to Zimbra:" : "Fehler bei der Verbindung mit Zimbra:",
-    "Invalid access token" : "Ungültiger Zugriffstoken",
+    "Invalid access token" : "Ungültiges Zugriffstoken",
     "Zimbra second factor is required" : "Zweiter Abmeldefaktor für Zimbra ist erforderlich",
     "Invalid login/password or second factor" : "Falscher Benutzername/Passwort oder zweiter Faktor",
     "Invalid login/password" : "Ungültige Anmeldedaten/Passwort",
