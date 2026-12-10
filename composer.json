@@ -7,14 +7,14 @@
         }
     },
     "require": {
-		"php": "^8.0"
+		"php": "^8.1"
 	},
 	"require-dev": {
 		"nextcloud/ocp": "dev-stable26"
 	},
 	"config": {
 		"platform": {
-			"php": "8.0"
+			"php": "8.1"
 		}
 	}
 }
