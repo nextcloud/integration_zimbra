@@ -32,3 +32,13 @@ for users who didn't configure a Zimbra account.
 ### Admin settings
 
 You can set a default Zimbra server address in the the "Connected accounts" admin settings section.
+
+## Audit log
+
+With the Auditing / Logging app (`admin_audit`) enabled, these actions are written to the audit log. On Nextcloud 36 and later each entry also carries its operation id.
+
+| Operation | Logged when |
+| --- | --- |
+| `integration_zimbra.account.connected` | A user connects their Zimbra account (Zimbra login and server address are logged, never the password or token) |
+| `integration_zimbra.account.disconnected` | A user disconnects their Zimbra account |
+| `integration_zimbra.admin_config.updated` | An admin changes Zimbra settings (only the setting names are logged) |

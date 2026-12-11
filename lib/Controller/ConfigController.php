@@ -13,10 +13,12 @@ namespace OCA\Zimbra\Controller;
 
 use DateTime;
 use OCA\Zimbra\AppInfo\Application;
+use OCA\Zimbra\AuditLog\Operation;
 use OCA\Zimbra\Service\ZimbraAPIService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\OCS\OCSForbiddenException;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IConfig;
 use OCP\IRequest;
 use OCP\PreConditionNotMetException;
@@ -44,6 +46,7 @@ class ConfigController extends Controller {
 		ZimbraAPIService $zimbraAPIService,
 		?string $userId,
 		private ICrypto $crypto,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 		$this->config = $config;
@@ -84,6 +87,10 @@ class ConfigController extends Controller {
 				$result['user_id'] = '';
 				$result['user_name'] = '';
 				$result['user_displayname'] = '';
+				$this->eventDispatcher->dispatchTyped(Operation::AccountDisconnected->event(
+					'Zimbra account of user %s was disconnected',
+					['userId' => $this->userId],
+				));
 			}
 			// if the token is set, cleanup expiration date
 			$this->config->deleteUserValue($this->userId, Application::APP_ID, 'token_expires_at');
@@ -161,6 +168,14 @@ class ConfigController extends Controller {
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'user_name', $zUserName);
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'user_displayname', $zUserDisplayName);
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'zimbra_version', $userInfo['version'] ?? '');
+			$this->eventDispatcher->dispatchTyped(Operation::AccountConnected->event(
+				'Zimbra account %s on %s was connected for user %s',
+				[
+					'zimbraLogin' => $login,
+					'zimbraUrl' => $this->config->getUserValue($this->userId, Application::APP_ID, 'url'),
+					'userId' => $this->userId,
+				],
+			));
 			return new DataResponse([
 				'user_id' => $zUserId,
 				'user_name' => $zUserName,
@@ -195,6 +210,12 @@ class ConfigController extends Controller {
 			}
 
 			$this->config->setAppValue(Application::APP_ID, $key, $value);
+		}
+		if ($values !== []) {
+			$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event(
+				'Zimbra admin settings were changed: %s',
+				['changedKeys' => implode(', ', array_keys($values))],
+			));
 		}
 		return new DataResponse(1);
 	}
