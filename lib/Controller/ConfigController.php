@@ -87,7 +87,7 @@ class ConfigController extends Controller {
 				$result['user_id'] = '';
 				$result['user_name'] = '';
 				$result['user_displayname'] = '';
-				$this->eventDispatcher->dispatchTyped(Operation::AccountDisconnected->event(
+				$this->eventDispatcher->dispatchTyped(Operation::event(Operation::ACCOUNT_DISCONNECTED, 
 					'Zimbra account of user %s was disconnected',
 					['userId' => $this->userId],
 				));
@@ -168,7 +168,7 @@ class ConfigController extends Controller {
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'user_name', $zUserName);
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'user_displayname', $zUserDisplayName);
 			$this->config->setUserValue($this->userId, Application::APP_ID, 'zimbra_version', $userInfo['version'] ?? '');
-			$this->eventDispatcher->dispatchTyped(Operation::AccountConnected->event(
+			$this->eventDispatcher->dispatchTyped(Operation::event(Operation::ACCOUNT_CONNECTED, 
 				'Zimbra account %s on %s was connected for user %s',
 				[
 					'zimbraLogin' => $login,
@@ -212,7 +212,7 @@ class ConfigController extends Controller {
 			$this->config->setAppValue(Application::APP_ID, $key, $value);
 		}
 		if ($values !== []) {
-			$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event(
+			$this->eventDispatcher->dispatchTyped(Operation::event(Operation::ADMIN_CONFIG_UPDATED, 
 				'Zimbra admin settings were changed: %s',
 				['changedKeys' => implode(', ', array_keys($values))],
 			));
