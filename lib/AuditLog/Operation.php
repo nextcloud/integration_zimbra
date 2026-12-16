@@ -14,22 +14,23 @@ use OCP\Log\Audit\CriticalActionPerformedEvent;
 /**
  * Admin audit log operations of the app.
  */
-enum Operation: string {
-	case AccountConnected = 'integration_zimbra.account.connected';
-	case AccountDisconnected = 'integration_zimbra.account.disconnected';
-	case AdminConfigUpdated = 'integration_zimbra.admin_config.updated';
+final class Operation {
+	public const ACCOUNT_CONNECTED = 'integration_zimbra.account.connected';
+	public const ACCOUNT_DISCONNECTED = 'integration_zimbra.account.disconnected';
+	public const ADMIN_CONFIG_UPDATED = 'integration_zimbra.admin_config.updated';
 
 	/**
 	 * Builds the audit event; the operation is attached on servers whose event supports it (Nextcloud 36+).
 	 * Null parameters are logged as empty strings, as admin_audit drops entries with null parameters.
 	 *
+	 * @param self::* $operation
 	 * @param array<string, string|int|null> $parameters named scalar parameters
 	 */
-	public function event(string $message, array $parameters = []): CriticalActionPerformedEvent {
+	public static function event(string $operation, string $message, array $parameters = []): CriticalActionPerformedEvent {
 		$parameters = array_map(static fn (string|int|null $value): string|int => $value ?? '', $parameters);
 		$arguments = [$message, $parameters, false];
 		if (method_exists(CriticalActionPerformedEvent::class, 'getOperation')) {
-			$arguments[] = $this->value;
+			$arguments[] = $operation;
 		}
 		return new CriticalActionPerformedEvent(...$arguments);
 	}
