@@ -17,7 +17,7 @@ OC.L10N.register(
     "Connected accounts" : "حساب‌های متصل",
     "Zimbra integration" : "یکپارچه‌سازی زیمبرا",
     "Integration of Zimbra" : "یکپارچه‌سازی زیمبرا",
-    "Zimbra integration into Nextcloud provides a dashboard widget for unread emails,\n one for upcoming events, a search provider for emails and the ability to search for Zimbra contacts in Nextcloud.\n\nNextcloud will suggest your Zimbra contacts addresses when you search for a contact via the top-right contacts menu\nor when you search for someone to share a file to." : "یکپارچه‌سازی زیمبرا در نکست‌کلود یک ویجت داشبورد برای ایمیل‌های خوانده‌نشده،",
+    "Zimbra integration into Nextcloud provides a dashboard widget for unread emails,\n one for upcoming events, a search provider for emails and the ability to search for Zimbra contacts in Nextcloud.\n\nNextcloud will suggest your Zimbra contacts addresses when you search for a contact via the top-right contacts menu\nor when you search for someone to share a file to." : "یکپارچه‌سازی زیمبرا در نکست‌کلود یک ویجت داشبورد برای ایمیل‌های خوانده‌نشده،\n یکی برای رویدادهای آینده، یک ارائه‌دهنده جستجو برای ایمیل‌ها و امکان جستجوی مخاطبین زیمبرا در نکست‌کلود فراهم می‌کند.\n\nنکست‌کلود هنگامی که از طریق منوی مخاطبین بالا سمت راست به دنبال مخاطبی می‌گردید\nیا به دنبال کسی برای اشتراک‌گذاری فایل می‌گردید، نشانی‌های مخاطبین زیمبرای شما را پیشنهاد می‌دهد.",
     "Zimbra admin options saved" : "تنظیمات مدیریت زیمبرا ذخیره شد",
     "Failed to save Zimbra admin options" : "ذخیره تنظیمات مدیریت زیمبرا انجام نشد",
     "Default Zimbra server" : "سرور پیش‌فرض زیمبرا",
