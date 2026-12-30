@@ -20,7 +20,7 @@
     "Failed to save Zimbra admin options" : "No s'han pogut desar les opcions d'administració de Zimbra",
     "Default Zimbra server" : "Servidor de Zimbra per defecte",
     "You can get a Zimbra pre-auth key by running \"zmprov generateDomainPreAuthKey domain.com\"" : "Podeu obtenir una clau de preautenticació de Zimbra executant «zmprov generateDomainPreAuthKey domain.com»",
-    "A pre-auth key is required to refresh expired user sessions when 2FA is enabled on your Zimbra server." : "Cal una clau de preautenticació per a renovar les sessions d'usuari caducades quan l'autenticació de dos factors està habilitada al servidor de Zimbra.",
+    "A pre-auth key is required to refresh expired user sessions when 2FA is enabled on your Zimbra server." : "Cal una clau de preautenticació per a renovar les sessions d'usuari caducades quan l'autenticació de doble factor està habilitada al servidor de Zimbra.",
     "Zimbra pre-auth key (optional)" : "Clau de preautenticació de Zimbra (opcional)",
     "Successfully connected to Zimbra!" : "S'ha connectat correctament a Zimbra!",
     "Error connecting to Zimbra:" : "S'ha produït un error en connectar-se a Zimbra:",
