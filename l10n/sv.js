@@ -47,9 +47,9 @@ OC.L10N.register(
     "Enable navigation link (link to your Zimbra instance in the navigation menu)" : "Aktivera navigeringslänk (länk till din Zimbra-instans i navigeringsmenyn)",
     "No Zimbra account connected" : "Inget Zimbra-konto är anslutet",
     "Error connecting to Zimbra" : "Fel vid anslutning till Zimbra",
-    "No Zimbra unread email!" : "Inga olästa Zimbra-e-postmeddelanden!",
+    "No Zimbra unread email!" : "Inga olästa e-postmeddelanden i Zimbra!",
     "Failed to get Zimbra emails" : "Det gick inte att hämta Zimbra-e-postmeddelanden",
-    "No Zimbra upcoming events!" : "Inga kommande Zimbra-händelser!",
+    "No Zimbra upcoming events!" : "Inga kommande händelser i Zimbra!",
     "Failed to get Zimbra upcoming events" : "Det gick inte att hämta kommande Zimbra-händelser"
 },
 "nplurals=2; plural=(n != 1);");
